@@ -1,43 +1,33 @@
 {
-  "name": "高中学习助手 harness",
-  "version": "1.0.0",
-  "released": "2026-09-25",
+  "name": "中学知识讲解助手 harness",
+  "version": "2.0.0",
+  "released": "2026-12-03",
   "upstream": "https://github.com/kcct144/Youth-Helper-Harness.git",
   "upstream_note": "填上游仓库地址；留空时 AI 依次看 git remote 的 upstream、origin",
-  "policy_note": "升级时的文件处置清单。路径按前缀或通配匹配；学生个人数据与笔记永不参与升级。",
+  "policy_note": "升级时的文件处置清单。路径按前缀或通配匹配；知识库、课程、资料与学生偏好永不参与覆盖。",
   "upgradeable": [
     ".kilo/**",
-    "复习/**",
     "README.md",
     "AGENTS.md",
     "PROJECT.md",
     "kilo.json",
     "harness.json",
     ".gitignore",
-    "学习数据/scripts/**",
-    "学习数据/schema/*.sql",
-    "学习数据/schema/migrations/**",
-    "学习数据/图片/README.md",
     ".gitattributes"
   ],
   "merge_by_rule": [
-    {
-      "path": "笔记本/<学科>/index.md",
-      "rule": "保留学生已登记的行，套用上游的新表格格式"
-    },
     {
       "path": "学生档案.md",
       "rule": "保留学生填写的档位值与备注，套用上游的新档位名与格式"
     }
   ],
   "never_touch": [
-    "学习数据/*.db",
-    "学习数据/图片/**（README.md 除外）",
-    "学习数据/图片/.grabbed.json",
-    "笔记本/<学科>/<专题>/**",
-    ".upgrade-backup/**",
-    "学习数据/待讲解.json",
-    "题型记录/**",
-    "knowledge-base/**"
+    "knowledge-base/**",
+    "course/**",
+    "materials/**",
+    "原始资料/**",
+    "temp/**",
+    ".agents/**",
+    ".upgrade-backup/**"
   ]
 }
